@@ -201,13 +201,6 @@ const propTypes = {
   millisecondsAddon: PropTypes.node,
 }
 
-const defaultProps = {
-  hoursAddon: ':',
-  padValues: true,
-  precision: 'minutes',
-  emptyCharacter: '-',
-}
-
 interface TimePartState {
   value: Date | null
   use12HourClock: boolean
@@ -244,11 +237,11 @@ function TimeInput(uncontrolledProps: TimeInputProps) {
   const {
     value,
     use12HourClock,
-    padValues: pad,
-    emptyCharacter,
-    precision,
+    padValues: pad = true,
+    emptyCharacter = '-',
+    precision = 'minutes',
     noClearButton,
-    hoursAddon,
+    hoursAddon = ':',
     minutesAddon,
     secondsAddon,
     millisecondsAddon,
@@ -595,6 +588,5 @@ function TimeInput(uncontrolledProps: TimeInputProps) {
 }
 
 TimeInput.propTypes = propTypes
-TimeInput.defaultProps = defaultProps
 
 export default TimeInput
